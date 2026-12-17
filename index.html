@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Eya">
+    <meta name="description"
+        content="Notes on Retrieval-Augmented Generation (RAG): how combining vector search with Large Language Models reduces hallucinations.">
+    <title>RAG Notes | Overview</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header id="site-header">
+        <div class="header-inner">
+            <div class="brand-bar">
+                <a href="index.html" class="brand-title">RAG Notes</a>
+                <p class="brand-subtitle">Retrieval-Augmented Generation &amp; LLM Systems</p>
+            </div>
+        </div>
+        <nav class="tab-nav" aria-label="Main navigation">
+            <ul class="tab-list">
+                <li><a href="index.html" class="tab-link active">Overview</a></li>
+                <li><a href="architecture.html" class="tab-link">Architecture &amp; Pipeline</a></li>
+                <li><a href="comparison.html" class="tab-link">RAG vs. Fine-Tuning</a></li>
+                <li><a href="applications.html" class="tab-link">Use Cases &amp; Resources</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="page-content">
+        <section id="hero-banner">
+            <div class="hero-text">
+                <h1>Understanding Retrieval-Augmented Generation</h1>
+                <p>
+                    <span class="highlight-term"><abbr title="Retrieval-Augmented Generation">RAG</abbr></span>
+                    connects a <abbr title="Large Language Model">LLM</abbr> to external documents or databases before
+                    it writes an answer, so responses are based on <mark>real sources</mark> instead of guesswork.
+                </p>
+                <div class="hero-actions">
+                    <a href="architecture.html" class="btn-primary">See the Pipeline</a>
+                    <a href="comparison.html" class="btn-secondary">Compare with Fine-Tuning</a>
+                </div>
+            </div>
+            <figure class="figure-box">
+                <img src="Images/rag-hero.jpg"
+                    alt="Diagram of a language model connected to documents and a vector database">
+                <figcaption class="figure-caption">Figure 1: Connecting a language model to external documents.</figcaption>
+            </figure>
+        </section>
+
+        <section class="content-section">
+            <article>
+                <h2>Why Use RAG?</h2>
+                <p>
+                    Standard language models only know what was in their training data. When you ask them about recent
+                    events, internal company files, or specific technical docs, they often guess and produce confident
+                    but wrong answers (commonly called <span class="italic-note">hallucinations</span>).
+                </p>
+                <p>
+                    First proposed by Meta AI researchers in 2020 in
+                    <cite>Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</cite>,
+                    <abbr title="Retrieval-Augmented Generation">RAG</abbr> avoids retraining the whole model every time
+                    data changes. Instead, the system looks up relevant passages at query time and includes them
+                    directly in the prompt.
+                </p>
+
+                <div class="callout-box">
+                    <p>
+                        <strong>Main idea:</strong> <q>The model handles language and reasoning, while the vector database
+                        supplies current, verifiable facts.</q>
+                    </p>
+                </div>
+
+                <p>
+                    Because each retrieved passage keeps its source metadata, you can check where an answer came from
+                    rather than trusting the model blindly.
+                </p>
+            </article>
+        </section>
+
+        <section class="content-section">
+            <h2>Topics Covered</h2>
+            <p>Each page in these notes focuses on one part of how RAG works in practice:</p>
+
+            <div class="card-grid">
+                <article class="content-card">
+                    <h3>1. Architecture &amp; Pipeline</h3>
+                    <p>
+                        How PDFs and web pages are split into chunks, turned into vectors, and searched when a user
+                        asks a question.
+                    </p>
+                    <a href="architecture.html" class="card-link">Read architecture &rarr;</a>
+                </article>
+
+                <article class="content-card">
+                    <h3>2. RAG vs. Fine-Tuning</h3>
+                    <p>
+                        A side-by-side comparison of prompt engineering, RAG, and fine-tuning across cost, freshness,
+                        privacy, and latency.
+                    </p>
+                    <a href="comparison.html" class="card-link">See comparison &rarr;</a>
+                </article>
+
+                <article class="content-card">
+                    <h3>3. Use Cases &amp; Resources</h3>
+                    <p>
+                        Practical examples in cloud support, internal search, and research, along with common open-source
+                        tools.
+                    </p>
+                    <a href="applications.html" class="card-link">View use cases &rarr;</a>
+                </article>
+            </div>
+
+            <aside class="info-aside">
+                <h3>References</h3>
+                <ul class="external-links-list">
+                    <li>
+                        <a href="https://arxiv.org/abs/2005.11401" target="_blank">
+                            Original RAG Paper (Lewis et al., arXiv:2005.11401)
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://huggingface.co/docs/transformers/model_doc/rag" target="_blank">
+                            Hugging Face RAG Documentation
+                        </a>
+                    </li>
+                </ul>
+            </aside>
+        </section>
+    </main>
+
+    <footer id="main-footer">
+        <div class="footer-inner">
+            <div>
+                <p><strong>RAG Notes</strong> &mdash; Eya (ISIK, Mastère AWS 2025-2026)</p>
+                <p class="footer-links">
+                    <a href="index.html">Overview</a>
+                    <a href="architecture.html">Architecture</a>
+                    <a href="comparison.html">Comparison</a>
+                    <a href="applications.html">Use Cases</a>
+                </p>
+            </div>
+            <div class="footer-meta">
+                <p>Contact: <a href="mailto:eya.student@isik.rnu.tn">eya.student@isik.rnu.tn</a></p>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

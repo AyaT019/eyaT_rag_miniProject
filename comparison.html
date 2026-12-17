@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Eya">
+    <meta name="description"
+        content="Comparison between Prompt Engineering, Retrieval-Augmented Generation (RAG), and Fine-Tuning for LLM customization.">
+    <title>RAG Notes | RAG vs. Fine-Tuning</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header id="site-header">
+        <div class="header-inner">
+            <div class="brand-bar">
+                <a href="index.html" class="brand-title">RAG Notes</a>
+                <p class="brand-subtitle">Retrieval-Augmented Generation &amp; LLM Systems</p>
+            </div>
+        </div>
+        <nav class="tab-nav" aria-label="Main navigation">
+            <ul class="tab-list">
+                <li><a href="index.html" class="tab-link">Overview</a></li>
+                <li><a href="architecture.html" class="tab-link">Architecture &amp; Pipeline</a></li>
+                <li><a href="comparison.html" class="tab-link active">RAG vs. Fine-Tuning</a></li>
+                <li><a href="applications.html" class="tab-link">Use Cases &amp; Resources</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="page-content">
+        <section class="content-section" id="rag-comparison">
+            <article>
+                <h1>Choosing Between Prompting, RAG, and Fine-Tuning</h1>
+                <p>
+                    When adapting a base model to a specific domain, there are three main options:
+                    <span class="highlight-term">Prompt Engineering</span>, <span class="highlight-term">RAG</span>,
+                    and <span class="highlight-term">Fine-Tuning</span>. Each solves a different problem.
+                </p>
+                <p>
+                    Prompt engineering guides tone and output format; <mark>RAG brings in up-to-date external facts</mark>;
+                    and fine-tuning updates the model weights to teach a specialized style, format, or domain behavior.
+                </p>
+
+                <div class="table-wrapper">
+                    <table class="rag-table">
+                        <caption>Table 2: Comparison of LLM Customization Approaches</caption>
+                        <tr>
+                            <th>Criterion</th>
+                            <th>Prompt Engineering</th>
+                            <th>RAG (Retrieval)</th>
+                            <th>Fine-Tuning</th>
+                        </tr>
+                        <tr>
+                            <td><strong>Knowledge Freshness</strong></td>
+                            <td>Static (training cutoff)</td>
+                            <td>Real-time (index updates)</td>
+                            <td>Static until next training run</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Hallucination Risk</strong></td>
+                            <td>High on niche facts</td>
+                            <td>Low (grounded in retrieved text)</td>
+                            <td>Moderate without external context</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Source Attribution</strong></td>
+                            <td>None</td>
+                            <td>Document &amp; page citations</td>
+                            <td>None (encoded in weights)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Data Access Control</strong></td>
+                            <td>Manual prompt filtering</td>
+                            <td>Per-user vector metadata ACLs</td>
+                            <td>Hard to isolate per user</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Initial Setup Cost</strong></td>
+                            <td class="numeric-col">$ (Minimal)</td>
+                            <td class="numeric-col">$$ (Moderate)</td>
+                            <td class="numeric-col">$$$ (GPU Compute)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Typical Latency Impact</strong></td>
+                            <td class="numeric-col">+0 ms</td>
+                            <td class="numeric-col">+80&ndash;250 ms</td>
+                            <td class="numeric-col">+0 ms</td>
+                        </tr>
+                    </table>
+                </div>
+            </article>
+        </section>
+
+        <section class="content-section">
+            <article>
+                <h2>Combining RAG and Fine-Tuning</h2>
+                <p>
+                    RAG and fine-tuning work well together. For example, a team might fine-tune a smaller model to
+                    follow a strict <code>JSON</code> output format or domain vocabulary, while using RAG to pull live
+                    policy documents at query time.
+                </p>
+
+                <aside class="info-aside">
+                    <h3>Evaluating a RAG System (The RAG Triad)</h3>
+                    <dl class="rag-glossary">
+                        <dt>Context Relevance</dt>
+                        <dd>Are the retrieved chunks actually relevant to the question?</dd>
+                        <dt>Groundedness</dt>
+                        <dd>Does the answer stick to what is in the retrieved context?</dd>
+                        <dt>Answer Relevance</dt>
+                        <dd>Does the final response actually answer what the user asked?</dd>
+                    </dl>
+                </aside>
+
+                <div class="hero-actions">
+                    <a href="architecture.html" class="btn-secondary">&larr; Architecture</a>
+                    <a href="applications.html" class="btn-primary">Use Cases &amp; Resources &rarr;</a>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <footer id="main-footer">
+        <div class="footer-inner">
+            <div>
+                <p><strong>RAG Notes</strong> &mdash; Eya (ISIK, Mastère AWS 2025-2026)</p>
+                <p class="footer-links">
+                    <a href="index.html">Overview</a>
+                    <a href="architecture.html">Architecture</a>
+                    <a href="comparison.html">Comparison</a>
+                    <a href="applications.html">Use Cases</a>
+                </p>
+            </div>
+            <div class="footer-meta">
+                <p>Contact: <a href="mailto:eya.student@isik.rnu.tn">eya.student@isik.rnu.tn</a></p>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

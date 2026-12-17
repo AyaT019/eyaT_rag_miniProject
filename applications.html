@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Eya">
+    <meta name="description"
+        content="Real-world applications of Retrieval-Augmented Generation (RAG), open-source frameworks, and external learning resources.">
+    <title>RAG Notes | Use Cases &amp; Resources</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header id="site-header">
+        <div class="header-inner">
+            <div class="brand-bar">
+                <a href="index.html" class="brand-title">RAG Notes</a>
+                <p class="brand-subtitle">Retrieval-Augmented Generation &amp; LLM Systems</p>
+            </div>
+        </div>
+        <nav class="tab-nav" aria-label="Main navigation">
+            <ul class="tab-list">
+                <li><a href="index.html" class="tab-link">Overview</a></li>
+                <li><a href="architecture.html" class="tab-link">Architecture &amp; Pipeline</a></li>
+                <li><a href="comparison.html" class="tab-link">RAG vs. Fine-Tuning</a></li>
+                <li><a href="applications.html" class="tab-link active">Use Cases &amp; Resources</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="page-content">
+        <section class="content-section">
+            <article>
+                <h1>Where RAG Is Used</h1>
+                <p>
+                    In cloud engineering, internal company tools, and research,
+                    <span class="highlight-term"><abbr title="Retrieval-Augmented Generation">RAG</abbr></span>
+                    lets teams build assistants over private documents without having to train a custom model on
+                    sensitive data.
+                </p>
+
+                <div class="card-grid">
+                    <article class="content-card">
+                        <h3>Cloud &amp; DevOps Support</h3>
+                        <p>
+                            Teams index Terraform modules, <abbr title="Amazon Web Services">AWS</abbr> runbooks, and
+                            incident post-mortems so engineers can look up past fixes during outages.
+                        </p>
+                    </article>
+
+                    <article class="content-card">
+                        <h3>Internal Knowledge Search</h3>
+                        <p>
+                            Staff can search HR policies, onboarding guides, and internal wikis in plain language while
+                            keeping role-based access controls.
+                        </p>
+                    </article>
+
+                    <article class="content-card">
+                        <h3>Legal &amp; Medical Research</h3>
+                        <p>
+                            Researchers and analysts cross-check contracts, regulations, and clinical studies with
+                            direct
+                            links back to the original pages.
+                        </p>
+                    </article>
+                </div>
+            </article>
+        </section>
+
+        <section class="content-section">
+            <article>
+                <h2>Open-Source RAG Frameworks</h2>
+                <p>Most projects use existing libraries for document parsing, chunking, and retrieval:</p>
+
+                <div class="table-wrapper">
+                    <table class="rag-table">
+                        <caption>Table 3: Common Open-Source Frameworks</caption>
+                        <tr>
+                            <th>Framework</th>
+                            <th>Primary Language</th>
+                            <th>Main Focus</th>
+                            <th>Website</th>
+                        </tr>
+                        <tr>
+                            <td><strong>LlamaIndex</strong></td>
+                            <td>Python / TypeScript</td>
+                            <td>Document indexing, chunking &amp; query engines</td>
+                            <td><a href="https://www.llamaindex.ai/" target="_blank">llamaindex.ai</a></td>
+                        </tr>
+                        <tr>
+                            <td><strong>LangChain</strong></td>
+                            <td>Python / JavaScript</td>
+                            <td>Composable chains, agents &amp; model integrations</td>
+                            <td><a href="https://www.langchain.com/" target="_blank">langchain.com</a></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Haystack</strong></td>
+                            <td>Python</td>
+                            <td>NLP &amp; hybrid search pipelines</td>
+                            <td><a href="https://haystack.deepset.ai/" target="_blank">haystack.deepset.ai</a></td>
+                        </tr>
+                    </table>
+                </div>
+            </article>
+        </section>
+
+        <section class="content-section">
+            <article>
+                <h2>Useful Links &amp; Contact</h2>
+                <p>
+                    Additional documentation and validation tools related to AWS RAG services and web standards:
+                </p>
+
+                <ul class="external-links-list">
+                    <li>
+                        <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html"
+                            target="_blank">
+                            AWS Bedrock Knowledge Bases (Managed RAG)
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://validator.w3.org/" target="_blank">
+                            W3C Markup Validation Service (HTML5)
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://jigsaw.w3.org/css-validator/" target="_blank">
+                            W3C CSS Validation Service (CSS3)
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="callout-box">
+                    <p>
+                        <strong>Questions or feedback?</strong> Email
+                        <a href="mailto:eya.student@isik.rnu.tn">eya.student@isik.rnu.tn</a> or go back to the
+                        <a href="index.html">Overview page</a>.
+                    </p>
+                </div>
+            </article>
+        </section>
+
+        <section class="content-section">
+            <article>
+                <h2>Send a Question</h2>
+                <p>Use the form below to submit a question or suggest a topic for these notes:</p>
+
+                <form class="contact-form" action="#" method="post">
+                    <fieldset>
+                        <legend>Reader Information</legend>
+                        <div class="form-group">
+                            <label for="reader-name">Full Name:</label>
+                            <input type="text" id="reader-name" name="reader-name" placeholder="Enter your name"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reader-email">Email Address:</label>
+                            <input type="email" id="reader-email" name="reader-email" placeholder="name@example.com"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label for="topic-select">Topic:</label>
+                            <select id="topic-select" name="topic">
+                                <option value="overview">RAG Overview</option>
+                                <option value="architecture">Architecture &amp; Pipeline</option>
+                                <option value="comparison">RAG vs. Fine-Tuning</option>
+                                <option value="frameworks">Open-Source Frameworks</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="reader-message">Message:</label>
+                            <textarea id="reader-message" name="message" rows="4" cols="40"
+                                placeholder="Write your question here..."></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit">Send</button>
+                            <button type="reset">Reset</button>
+                        </div>
+                    </fieldset>
+                </form>
+            </article>
+        </section>
+    </main>
+
+    <footer id="main-footer">
+        <div class="footer-inner">
+            <div>
+                <p><strong>RAG Notes</strong> &mdash; Eya (ISIK, Mastère AWS 2025-2026)</p>
+                <p class="footer-links">
+                    <a href="index.html">Overview</a>
+                    <a href="architecture.html">Architecture</a>
+                    <a href="comparison.html">Comparison</a>
+                    <a href="applications.html">Use Cases</a>
+                </p>
+            </div>
+            <div class="footer-meta">
+                <p>Contact: <a href="mailto:eya.student@isik.rnu.tn">eya.student@isik.rnu.tn</a></p>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

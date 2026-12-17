@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Eya">
+    <meta name="description"
+        content="Step-by-step architecture of a Retrieval-Augmented Generation (RAG) pipeline: ingestion, embeddings, vector search, and generation.">
+    <title>RAG Notes | Architecture &amp; Pipeline</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header id="site-header">
+        <div class="header-inner">
+            <div class="brand-bar">
+                <a href="index.html" class="brand-title">RAG Notes</a>
+                <p class="brand-subtitle">Retrieval-Augmented Generation &amp; LLM Systems</p>
+            </div>
+        </div>
+        <nav class="tab-nav" aria-label="Main navigation">
+            <ul class="tab-list">
+                <li><a href="index.html" class="tab-link">Overview</a></li>
+                <li><a href="architecture.html" class="tab-link active">Architecture &amp; Pipeline</a></li>
+                <li><a href="comparison.html" class="tab-link">RAG vs. Fine-Tuning</a></li>
+                <li><a href="applications.html" class="tab-link">Use Cases &amp; Resources</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="page-content">
+        <section class="content-section">
+            <article>
+                <h1>The Two-Phase RAG Architecture</h1>
+                <p>
+                    Most <abbr title="Retrieval-Augmented Generation">RAG</abbr> setups split the work into two parts:
+                    an offline <span class="highlight-term">Indexing Pipeline</span> that prepares documents ahead of
+                    time, and an online <span class="highlight-term">Retrieval &amp; Generation Pipeline</span> that
+                    runs when a user asks a question.
+                </p>
+
+                <figure class="figure-box">
+                    <img src="Images/rag-pipeline.jpg"
+                        alt="Diagram showing User Query, Embedding Model, Vector Database Search, Context plus Prompt, LLM, and Grounded Answer">
+                    <figcaption class="figure-caption">Figure 2: RAG query flow from user question to final answer.</figcaption>
+                </figure>
+            </article>
+        </section>
+
+        <section class="content-section">
+            <article>
+                <h2>Step-by-Step Flow</h2>
+                <p>Each query goes through five steps before returning a response:</p>
+
+                <ol class="pipeline-steps">
+                    <li>
+                        <strong>1. Document Ingestion &amp; Chunking:</strong>
+                        Files (PDFs, Markdown, HTML, SQL exports) are cleaned and split into overlapping chunks,
+                        such as <code>512 tokens</code> with a <code>50-token</code> overlap.
+                    </li>
+                    <li>
+                        <strong>2. Vector Embedding:</strong>
+                        An embedding model turns each chunk into a numerical vector that captures its meaning rather
+                        than just exact keywords.
+                    </li>
+                    <li>
+                        <strong>3. Similarity Search:</strong>
+                        The user's question is embedded with the same model and compared against stored vectors using
+                        <span class="italic-note">cosine similarity</span> to pull the closest chunks.
+                    </li>
+                    <li>
+                        <strong>4. Prompt Augmentation:</strong>
+                        Those retrieved passages are added into the prompt so the model answers from the provided
+                        context.
+                    </li>
+                    <li>
+                        <strong>5. Grounded Generation:</strong>
+                        The model writes a response and can include references back to the source documents.
+                    </li>
+                </ol>
+
+                <figure class="figure-box">
+                    <img src="Images/vector-search.jpg"
+                        alt="3D semantic vector space showing clustered document nodes and nearest-neighbor search lines">
+                    <figcaption class="figure-caption">Figure 3: Vector space grouping related topics close together.</figcaption>
+                </figure>
+            </article>
+        </section>
+
+        <section class="content-section">
+            <h2>Common Vector Databases</h2>
+            <p>Vector databases index embeddings so nearest-neighbor lookups stay fast even on large datasets:</p>
+
+            <div class="table-wrapper">
+                <table class="rag-table">
+                    <caption>Table 1: Overview of Widely Used Vector Databases</caption>
+                    <tr>
+                        <th>Database</th>
+                        <th>Deployment Model</th>
+                        <th>Index Algorithm</th>
+                        <th>Main Strength</th>
+                    </tr>
+                    <tr>
+                        <td><strong>FAISS</strong></td>
+                        <td>In-process Library</td>
+                        <td>IVF / HNSW / PQ</td>
+                        <td>Fast local prototyping &amp; GPU support</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Qdrant</strong></td>
+                        <td>Self-hosted / Cloud</td>
+                        <td>HNSW + Payload Filter</td>
+                        <td>Metadata filtering &amp; Rust performance</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Pinecone</strong></td>
+                        <td>Managed SaaS</td>
+                        <td>Proprietary Serverless</td>
+                        <td>Managed scaling with minimal setup</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Chroma</strong></td>
+                        <td>Embedded / Client-Server</td>
+                        <td>HNSW</td>
+                        <td>Simple Python &amp; JavaScript integration</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="hero-actions">
+                <a href="index.html" class="btn-secondary">&larr; Overview</a>
+                <a href="comparison.html" class="btn-primary">RAG vs. Fine-Tuning &rarr;</a>
+            </div>
+        </section>
+    </main>
+
+    <footer id="main-footer">
+        <div class="footer-inner">
+            <div>
+                <p><strong>RAG Notes</strong> &mdash; Eya (ISIK, Mastère AWS 2025-2026)</p>
+                <p class="footer-links">
+                    <a href="index.html">Overview</a>
+                    <a href="architecture.html">Architecture</a>
+                    <a href="comparison.html">Comparison</a>
+                    <a href="applications.html">Use Cases</a>
+                </p>
+            </div>
+            <div class="footer-meta">
+                <p>Contact: <a href="mailto:eya.student@isik.rnu.tn">eya.student@isik.rnu.tn</a></p>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
